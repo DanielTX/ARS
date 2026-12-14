@@ -9,7 +9,7 @@ import Empresas from './views/Empresas';
 import Mensajes from './views/Mensajes';
 import SocialMedia from './views/SocialMedia';
 import Rendimiento from './views/Rendimiento';
-import { Pipelines, Calendario, CRMConfig, AppConfig } from './views/Placeholders';
+import { Pipelines, Calendario, CRMConfig } from './views/Placeholders';
 
 function App() {
   // Auth state
@@ -21,7 +21,7 @@ function App() {
   const [currentView, setCurrentView] = useState(() => {
     try {
       const saved = localStorage.getItem('ap_current_view');
-      const validViews = ['prospectos', 'tratos', 'pipelines', 'personas', 'empresas', 'mensajes', 'calendario', 'rendimiento', 'crm-config', 'social', 'app-config'];
+      const validViews = ['prospectos', 'tratos', 'pipelines', 'personas', 'empresas', 'mensajes', 'calendario', 'rendimiento', 'crm-config', 'social'];
       return (saved && validViews.includes(saved)) ? saved : 'prospectos';
     } catch {
       return 'prospectos';
@@ -97,7 +97,6 @@ function App() {
       case 'rendimiento':  return <Rendimiento />;
       case 'crm-config':   return <CRMConfig />;
       case 'social':       return <SocialMedia token={token} />;
-      case 'app-config':   return <AppConfig />;
       default:             return <Prospectos />;
     }
   };

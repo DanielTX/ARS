@@ -68,24 +68,3 @@ export function CRMConfig() {
     </div>
   );
 }
-
-export function AppConfig() {
-  return (
-    <div className="view-container">
-      <div className="view-header">
-        <div className="view-header-left">
-          <div className="view-title-icon">🔧</div>
-          <div>
-            <h1 className="view-title">Configuración General</h1>
-            <p className="view-subtitle">Ajustes de la aplicación y preferencias.</p>
-          </div>
-        </div>
-      </div>
-      <div className="placeholder-view">
-        <div className="placeholder-icon">🔧</div>
-        <h2>Configuración General</h2>
-        <p>Vista en construcción — próximamente aquí podrás ajustar las preferencias del sistema.</p>
-      </div>
-    </div>
-  );
-}

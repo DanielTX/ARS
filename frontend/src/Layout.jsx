@@ -25,7 +25,6 @@ const icons = {
   chevronDown: 'M6 9l6 6 6-6',
   logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
   menu: 'M3 12h18M3 6h18M3 18h18',
-  appConfig: 'M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2z M7 7h.01',
 };
 
 const navItems = [
@@ -62,12 +61,6 @@ const navItems = [
     group: 'Social Media',
     items: [
       { id: 'social', label: 'Publicaciones', icon: icons.social },
-    ]
-  },
-  {
-    group: 'Configuración',
-    items: [
-      { id: 'app-config', label: 'General', icon: icons.appConfig },
     ]
   },
 ];
