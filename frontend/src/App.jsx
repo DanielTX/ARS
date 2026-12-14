@@ -8,7 +8,8 @@ import Personas from './views/Personas';
 import Empresas from './views/Empresas';
 import Mensajes from './views/Mensajes';
 import SocialMedia from './views/SocialMedia';
-import { Pipelines, Calendario, Rendimiento, CRMConfig, AppConfig } from './views/Placeholders';
+import Rendimiento from './views/Rendimiento';
+import { Pipelines, Calendario, CRMConfig, AppConfig } from './views/Placeholders';
 
 function App() {
   // Auth state

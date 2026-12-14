@@ -137,3 +137,63 @@ export function getTratosForPersona(personaName) {
     }
   ];
 }
+
+// ── STORE DE PROSPECTOS ──
+export const INITIAL_PROSPECTOS = [
+  { id: 1, score: 74, title: 'WhatsApp: Mauro...', persona: 'Mauro Zanetti', email: 'mauro.zanetti@industri...', empresa: 'Industrias Zanetti', estado: 'Interesado', canal: 'WhatsApp', source: 'WhatsApp Venta', recibido: '10/27/26', valor: 'USD 3.000,00', resp: 'Marcos Ferreyra' },
+  { id: 2, score: 91, title: 'Fuentes - Foter...', persona: 'Camila Fuentes', email: 'camila.fuentes@austral...', empresa: 'Austral Fresh Foods', estado: 'Muy Interesado', canal: 'LinkedIn Ads', source: 'LinkedIn Ads', recibido: '11/7/26', valor: 'USD 4.500,00', resp: 'Sofia Navara' },
+  { id: 3, score: 88, title: 'WhatsApp: Julieta...', persona: 'Julieta Barranca', email: 'julieta.barranca@datos-vi...', empresa: 'Datos & Visión', estado: 'Nuevo lead', canal: 'Google Ads', source: 'WhatsApp Venta', recibido: '11/7/26', valor: 'USD 2.200,00', resp: 'Laura Giménez' },
+  { id: 4, score: 74, title: 'Salazar - Consul...', persona: 'Hernán Salazar', email: 'hernán.salazar@de-valle-au...', empresa: 'Del Valle Autopartes', estado: 'Interesado', canal: 'Meta Ads', source: 'Meta Ads', recibido: '11/7/26', valor: 'USD 1.500,00', resp: 'Marcos Ferreyra' },
+  { id: 5, score: 62, title: 'WhatsApp: Cara D...', persona: 'Cara Domínguez', email: 'cara.dominguez@echenda-l...', empresa: 'DIF Logística', estado: 'Nuevo lead', canal: 'Meta Ads', source: 'WhatsApp Venta', recibido: '11/7/26', valor: 'USD 3.000,00', resp: 'Mariana Ferreyra' },
+  { id: 6, score: 88, title: 'Benítez - Prayec...', persona: 'Luca Benítez', email: 'luca.benitez@kunza-mineral...', empresa: 'Kunza Minerals', estado: 'Muy Interesado', canal: 'Manual', source: 'Referencia', recibido: '9/7/25', valor: 'USD 5.600,00', resp: 'Sofia Navara' },
+  { id: 7, score: 55, title: 'WhatsApp: Rocío F...', persona: 'Rocío Ferrer', email: 'rocio.ferrer@marina-seafod...', empresa: 'Marina Seafood', estado: 'Nuevo lead', canal: 'WhatsApp', source: 'WhatsApp Venta', recibido: '9/7/25', valor: 'USD 3.200,00', resp: 'Valentina Ríos' },
+  { id: 8, score: 62, title: 'Acosta - Flota ad...', persona: 'Horencia Acosta', email: 'horencia.acosta@lumen-ele...', empresa: 'Lumen Eléctrico', estado: 'Interesado', canal: 'TikTok Ads', source: 'TikTok Ads', recibido: '9/7/25', valor: 'USD 800,00', resp: 'Diego Paranas' },
+];
+
+export function getStoredProspectos() {
+  try {
+    const raw = localStorage.getItem('ap_crm_prospectos');
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return INITIAL_PROSPECTOS;
+}
+
+export function saveStoredProspectos(prospectos) {
+  try {
+    localStorage.setItem('ap_crm_prospectos', JSON.stringify(prospectos));
+    window.dispatchEvent(new Event('crm_prospectos_updated'));
+  } catch {}
+}
+
+// ── UTILIDADES DE MONEDA ──
+export function parseMoney(val) {
+  if (val === null || val === undefined) return 0;
+  if (typeof val === 'number') return isNaN(val) ? 0 : val;
+  const str = String(val).trim();
+  if (!str) return 0;
+  // Extraer sólo dígitos, puntos y comas
+  const cleaned = str.replace(/[^0-9.,]/g, '').trim();
+  if (!cleaned) return 0;
+  // Casos comunes en el CRM:
+  // "14.000" -> 14000
+  // "4.500,00" -> 4500
+  // "1.200" -> 1200
+  // "800" -> 800
+  // "23,66" -> 23.66
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(cleaned)) {
+    return parseFloat(cleaned.replace(/\./g, '').replace(',', '.')) || 0;
+  }
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(cleaned)) {
+    return parseFloat(cleaned.replace(/,/g, '')) || 0;
+  }
+  if (/^\d+(,\d+)$/.test(cleaned)) {
+    return parseFloat(cleaned.replace(',', '.')) || 0;
+  }
+  return parseFloat(cleaned) || 0;
+}
+
+export function formatMoney(amount, currency = 'USD') {
+  const num = Number(amount) || 0;
+  return `${currency} ${num.toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+}
+

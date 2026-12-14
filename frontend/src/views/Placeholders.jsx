@@ -48,27 +48,6 @@ export function Calendario() {
   );
 }
 
-export function Rendimiento() {
-  return (
-    <div className="view-container">
-      <div className="view-header">
-        <div className="view-header-left">
-          <div className="view-title-icon">📊</div>
-          <div>
-            <h1 className="view-title">Rendimiento</h1>
-            <p className="view-subtitle">Analiza métricas y resultados de tu equipo.</p>
-          </div>
-        </div>
-      </div>
-      <div className="placeholder-view">
-        <div className="placeholder-icon">📊</div>
-        <h2>Dashboard de Rendimiento</h2>
-        <p>Próximamente — aquí verás gráficos de ventas, conversión y desempeño del equipo.</p>
-      </div>
-    </div>
-  );
-}
-
 export function CRMConfig() {
   return (
     <div className="view-container">
